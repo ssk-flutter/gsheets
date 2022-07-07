@@ -1018,11 +1018,21 @@ class Worksheet {
 
   Future<void> mergeCells({
     MergeType mergeType = MergeType.MERGE_ALL,
-    required GridRange range,
+    required int sheetId,
+    required int columnIndex,
+    int columnCount = 1,
+    required int rowIndex,
+    int rowCount = 1,
   }) async {
     final request = MergeCellsRequest(
       mergeType: mergeType.name,
-      range: range,
+      range: GridRange(
+        sheetId: sheetId,
+        startColumnIndex: columnIndex,
+        endColumnIndex: columnIndex + columnCount,
+        startRowIndex: rowIndex,
+        endRowIndex: rowIndex + rowCount,
+      ),
     );
 
     await GSheets.batchUpdate(_client, spreadsheetId, [
