@@ -1018,7 +1018,6 @@ class Worksheet {
 
   Future<void> mergeCells({
     MergeType mergeType = MergeType.MERGE_ALL,
-    required int sheetId,
     required int columnIndex,
     int columnCount = 1,
     required int rowIndex,
@@ -1027,7 +1026,7 @@ class Worksheet {
     final request = MergeCellsRequest(
       mergeType: mergeType.name,
       range: GridRange(
-        sheetId: sheetId,
+        sheetId: id,
         startColumnIndex: columnIndex,
         endColumnIndex: columnIndex + columnCount,
         startRowIndex: rowIndex,
