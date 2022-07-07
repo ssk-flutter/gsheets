@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 
 import 'a1_ref.dart';
 import 'gsheets_client.dart';
+import 'merge_type.dart';
 import 'utils.dart';
 
 const _sheetsEndpoint = 'https://sheets.googleapis.com/v4/spreadsheets/';
@@ -1013,6 +1014,22 @@ class Worksheet {
     );
     checkResponse(response);
     return response.statusCode == 200;
+  }
+
+  Future<void> mergeCells({
+    MergeType mergeType = MergeType.MERGE_ALL,
+    required GridRange range,
+  }) async {
+    final request = MergeCellsRequest(
+      mergeType: mergeType.name,
+      range: range,
+    );
+
+    await GSheets.batchUpdate(_client, spreadsheetId, [
+      {'mergeCells': request.toJson()}
+    ]);
+
+    return;
   }
 
   /// Expands [Worksheet] by adding new rows/columns to the end of the sheet.
