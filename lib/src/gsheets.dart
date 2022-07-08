@@ -1023,6 +1023,14 @@ class Worksheet {
     required int rowIndex,
     int rowCount = 1,
   }) async {
+
+    if (columnCount == 1) {
+      assert(1 < rowCount);
+    }
+    if (rowCount == 1) {
+      assert(1 < columnCount);
+    }
+
     final request = MergeCellsRequest(
       mergeType: mergeType.name,
       range: GridRange(
@@ -1047,6 +1055,14 @@ class Worksheet {
     required int rowIndex,
     int rowCount = 1,
   }) async {
+
+    if (columnCount == 1) {
+      assert(1 < rowCount);
+    }
+    if (rowCount == 1) {
+      assert(1 < columnCount);
+    }
+
     final request = UnmergeCellsRequest(
       range: GridRange(
         sheetId: id,
