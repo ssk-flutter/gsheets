@@ -1041,6 +1041,29 @@ class Worksheet {
     return;
   }
 
+  Future<void> unmergeCells({
+    required int columnIndex,
+    int columnCount = 1,
+    required int rowIndex,
+    int rowCount = 1,
+  }) async {
+    final request = UnmergeCellsRequest(
+      range: GridRange(
+        sheetId: id,
+        startColumnIndex: columnIndex,
+        endColumnIndex: columnIndex + columnCount,
+        startRowIndex: rowIndex,
+        endRowIndex: rowIndex + rowCount,
+      ),
+    );
+
+    await GSheets.batchUpdate(_client, spreadsheetId, [
+      {'unmergeCells': request.toJson()}
+    ]);
+
+    return;
+  }
+
   /// Expands [Worksheet] by adding new rows/columns to the end of the sheet.
   ///
   /// [rows] - optional (defaults to 0), number of rows to add
